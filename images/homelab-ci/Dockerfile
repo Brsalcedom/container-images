@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # =========================
 # Stage 1: build Go tools from source
@@ -6,7 +6,7 @@
 # Official release binaries often ship with a Go toolchain or dependencies that
 # already have fixed CVEs. Building them with the latest Go (and bumping specific
 # dependencies) keeps the image clean. Cross-compiles on the build platform: no QEMU.
-FROM --platform=$BUILDPLATFORM golang:1.27.3-alpine3.24 AS gobuild
+FROM --platform=$BUILDPLATFORM golang:1.27.3-alpine3.24@sha256:fa3d596898d9f126af7c01d14ee7597bab3f39cccf392ef36b69fe77cd681f18 AS gobuild
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -71,7 +71,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 # =========================
 # Stage 2: CI
 # =========================
-FROM debian:trixie-slim AS ci
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS ci
 
 LABEL org.opencontainers.image.title="homelab-ci" \
       org.opencontainers.image.description="CI image with OpenTofu, kubectl, Task, git, curl, ssh and envsubst" \
